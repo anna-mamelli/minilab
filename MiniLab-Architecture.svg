@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="620" viewBox="0 0 680 620" font-family="Arial, Helvetica, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#555555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arrowT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<rect x="0" y="0" width="680" height="620" fill="#FFFFFF"/>
+
+<!-- Internet -->
+<rect x="270" y="30" width="140" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text x="340" y="51" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C2C2A">Internet</text>
+<text x="340" y="68" text-anchor="middle" font-size="12" fill="#444441">WAN (NAT)</text>
+
+<line x1="340" y1="78" x2="340" y2="106" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="438" y="96" text-anchor="middle" font-size="12" fill="#444441">VPN : UDP 1194</text>
+
+<!-- Passerelle -->
+<rect x="240" y="108" width="200" height="62" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.8"/>
+<text x="340" y="129" text-anchor="middle" font-size="14" font-weight="bold" fill="#712B13">gw — passerelle</text>
+<text x="340" y="147" text-anchor="middle" font-size="12" fill="#993C1D">pare-feu · NAT · VPN · NFS</text>
+<text x="340" y="162" text-anchor="middle" font-size="12" fill="#993C1D">192.168.15.254</text>
+
+<line x1="340" y1="170" x2="340" y2="198" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<!-- LAN container -->
+<rect x="40" y="200" width="600" height="292" rx="20" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+<text x="64" y="226" font-size="14" font-weight="bold" fill="#0C447C">Réseau local — LAN 192.168.15.0/24</text>
+<text x="64" y="244" font-size="12" fill="#185FA5">domaine linuxisgood.local</text>
+
+<!-- srv1 -->
+<rect x="70" y="266" width="230" height="88" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="185" y="289" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">srv1 — maître</text>
+<text x="185" y="307" text-anchor="middle" font-size="12" fill="#0F6E56">LDAP · DNS · DHCP</text>
+<text x="185" y="324" text-anchor="middle" font-size="12" fill="#0F6E56">keepalived MASTER</text>
+<text x="185" y="341" text-anchor="middle" font-size="12" fill="#0F6E56">192.168.15.253</text>
+
+<!-- srv2 -->
+<rect x="380" y="266" width="230" height="88" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="495" y="289" text-anchor="middle" font-size="14" font-weight="bold" fill="#085041">srv2 — esclave</text>
+<text x="495" y="307" text-anchor="middle" font-size="12" fill="#0F6E56">LDAP · DNS · DHCP</text>
+<text x="495" y="324" text-anchor="middle" font-size="12" fill="#0F6E56">keepalived BACKUP</text>
+<text x="495" y="341" text-anchor="middle" font-size="12" fill="#0F6E56">192.168.15.252</text>
+
+<!-- replication arrows -->
+<line x1="300" y1="298" x2="378" y2="298" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrowT)"/>
+<line x1="378" y1="320" x2="302" y2="320" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrowT)"/>
+<text x="340" y="304" text-anchor="middle" font-size="12" fill="#085041">réplication</text>
+
+<!-- VIP -->
+<rect x="240" y="394" width="200" height="62" rx="12" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text x="340" y="415" text-anchor="middle" font-size="14" font-weight="bold" fill="#633806">VIP keepalived</text>
+<text x="340" y="433" text-anchor="middle" font-size="12" fill="#854F0B">DNS + LDAP haute dispo</text>
+<text x="340" y="448" text-anchor="middle" font-size="12" fill="#854F0B">192.168.15.250</text>
+
+<!-- leaders to VIP -->
+<line x1="185" y1="354" x2="268" y2="394" stroke="#888780" stroke-width="0.6" stroke-dasharray="3 3"/>
+<line x1="495" y1="354" x2="412" y2="394" stroke="#888780" stroke-width="0.6" stroke-dasharray="3 3"/>
+
+<!-- to clients -->
+<line x1="340" y1="492" x2="340" y2="520" stroke="#555555" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="438" y="510" text-anchor="middle" font-size="12" fill="#444441">LDAPS · NFS · DHCP</text>
+
+<!-- clients -->
+<rect x="160" y="522" width="360" height="68" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+<text x="340" y="545" text-anchor="middle" font-size="14" font-weight="bold" fill="#3C3489">Postes clients (MATE)</text>
+<text x="340" y="563" text-anchor="middle" font-size="12" fill="#534AB7">auth LDAPS · /home NFS · MFA TOTP</text>
+<text x="340" y="579" text-anchor="middle" font-size="12" fill="#534AB7">client1 .50 · client2 (DHCP .100–.150)</text>
+</svg>
