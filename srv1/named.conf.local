@@ -1,0 +1,13 @@
+zone "linuxisgood.local" {
+    type master;
+    file "/etc/bind/db.linuxisgood.local";
+    allow-transfer { 192.168.15.252; };   // srv2 (esclave)
+    also-notify { 192.168.15.252; };
+};
+
+zone "15.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.15.168.192";
+    allow-transfer { 192.168.15.252; };
+    also-notify { 192.168.15.252; };
+};

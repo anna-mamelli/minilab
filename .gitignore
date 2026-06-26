@@ -1,0 +1,20 @@
+# Clés privées et certificats — NE JAMAIS COMMITER
+*.key
+*.pem
+*.crt
+*.csr
+*.ovpn
+pki/
+*-key.pem
+ta.key
+id_rsa*
+parc_key*
+
+# Secrets
+*.secret
+.google_authenticator
+
+# Divers
+*.bak
+*.swp
+*.tmp

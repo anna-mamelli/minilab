@@ -1,0 +1,11 @@
+zone "linuxisgood.local" {
+    type secondary;
+    file "/var/cache/bind/db.linuxisgood.local";
+    primaries { 192.168.15.253; };   // srv1 (maître)
+};
+
+zone "15.168.192.in-addr.arpa" {
+    type secondary;
+    file "/var/cache/bind/db.15.168.192";
+    primaries { 192.168.15.253; };
+};

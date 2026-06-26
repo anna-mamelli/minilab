@@ -1,0 +1,14 @@
+auto lo
+iface lo inet loopback
+
+# Carte WAN : Internet (adresse automatique)
+auto ens33
+iface ens33 inet dhcp
+
+# Carte LAN : réseau interne, adresse fixe imposée
+auto ens37
+iface ens37 inet static
+    address 192.168.15.254
+    netmask 255.255.255.0
+    dns-nameservers 192.168.15.253 192.168.15.252
+    dns-search linuxisgood.local

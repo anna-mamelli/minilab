@@ -1,0 +1,16 @@
+$TTL    604800
+@       IN      SOA     srv1.linuxisgood.local. admin.linuxisgood.local. (
+                              2          ; Serial
+                         604800          ; Refresh
+                          86400          ; Retry
+                        2419200          ; Expire
+                         604800 )        ; Negative Cache TTL
+;
+@       IN      NS      srv1.linuxisgood.local.
+@       IN      NS      srv2.linuxisgood.local.
+;
+gw      IN      A       192.168.15.254
+srv1    IN      A       192.168.15.253
+srv2    IN      A       192.168.15.252
+ldap    IN      A       192.168.15.250
+ns      IN      A       192.168.15.250
